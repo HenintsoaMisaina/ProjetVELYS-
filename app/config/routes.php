@@ -17,6 +17,18 @@ $router->group('', function (Router $router) use ($app) {
 		$app->render('home/index', ['message' => 'Welcome to VelysProject!']);
 	});
 
+	$router->get('/services', function () use ($app) {
+		$app->render('services/index');
+	});
+
+	$router->get('/process', function () use ($app) {
+		$app->render('process/index');
+	});
+
+	$router->get('/faq', function () use ($app) {
+		$app->render('faq/index');
+	});
+
 	$router->get('/about', function () use ($app) {
 		$app->render('about/index', [
 			'locale' => 'fr'
