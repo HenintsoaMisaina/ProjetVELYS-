@@ -1,4 +1,7 @@
 vendor/
+/node_modules/
+.env
+storage/logs/*
 .vscode/
 app/config/config.php
 composer.lock
