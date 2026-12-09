@@ -11,10 +11,16 @@ use flight\net\Router;
  */
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware
-$router->group('', function(Router $router) use ($app) {
+$router->group('', function (Router $router) use ($app) {
 
-	$router->get('/', function() use ($app) {
-		$app->render('home/index', [ 'message' => 'Welcome to VelysProject!' ]);
+	$router->get('/', function () use ($app) {
+		$app->render('home/index', ['message' => 'Welcome to VelysProject!']);
 	});
-	
-}, [ SecurityHeadersMiddleware::class ]);
+
+	$router->get('/about', function () use ($app) {
+		$app->render('about/index', [
+			'locale' => 'fr'
+		]);
+	});
+
+}, [SecurityHeadersMiddleware::class]);
