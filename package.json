@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tailwindcss -i ./src/input.css -o ./public/assets/css/app.css --watch",
-    "build": "tailwindcss -i ./src/input.css -o ./public/assets/css/app.css --minify"
+    "dev": "tailwindcss -i ./ressources/css/input.css -o ./public/assets/css/app.css --watch",
+    "build": "tailwindcss -i ./ressources/css/input.css -o ./public/assets/css/app.css --minify"
   },
   "repository": {
     "type": "git",
