@@ -1,9 +1,13 @@
+<?php
+// Variables reçues : $t (traductions), $lang ('fr' ou 'en')
+$e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $e($lang) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Comment ça marche · VELYS Travel</title>
+    <title><?= $e($t['process.title']) ?></title>
 
     <style>
         /* ===== CSS TEMPORAIRE : supprimer tout ce bloc pour repartir de zéro ===== */
@@ -21,88 +25,85 @@
 
     <!-- ========== EN-TÊTE DE PAGE ========== -->
     <section>
-        <h1>Nous organisons, vous profitez.</h1>
-        <p>De la première idée aux derniers souvenirs, VELYS Travel vous accompagne à chaque étape.</p>
-        <p>Vous gardez le plaisir de rêver, nous prenons en charge le reste.</p>
+        <h1><?= $e($t['process.h1']) ?></h1>
+        <p><?= $e($t['process.intro1']) ?></p>
+        <p><?= $e($t['process.intro2']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 01 ========== -->
     <section>
-        <h2>Étape 01 — Écouter vos envies</h2>
-        <p>Tout commence par une conversation. Par téléphone, sur WhatsApp ou autour d'un café, nous prenons le temps de comprendre ce que vous attendez : la destination, les dates, le budget, vos préférences, et surtout le type d'expérience que vous voulez vivre.</p>
+        <h2><?= $e($t['process.s1.title']) ?></h2>
+        <p><?= $e($t['process.s1.text']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 02 ========== -->
     <section>
-        <h2>Étape 02 — Imaginer votre escapade</h2>
-        <p>Nous construisons une proposition faite pour vous : destination, hébergements, activités, découvertes et programme du séjour. Vous la recevez, vous la commentez, nous l'ajustons jusqu'à ce qu'elle vous ressemble vraiment.</p>
+        <h2><?= $e($t['process.s2.title']) ?></h2>
+        <p><?= $e($t['process.s2.text']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 03 ========== -->
     <section>
-        <h2>Étape 03 — Coordonner votre voyage</h2>
-        <p>Une fois le programme validé, nous réservons et coordonnons toutes les prestations, pour vous simplifier la préparation :</p>
+        <h2><?= $e($t['process.s3.title']) ?></h2>
+        <p><?= $e($t['process.s3.intro']) ?></p>
         <ul>
-            <li>Transferts et déplacements</li>
-            <li>Hébergements et hôtels</li>
-            <li>Excursions et découvertes</li>
-            <li>Restaurants et expériences culinaires</li>
-            <li>Activités et loisirs</li>
-            <li>Programmes et circuits personnalisés</li>
+            <?php foreach ($t['process.s3.list'] as $item): ?>
+                <li><?= $e($item) ?></li>
+            <?php endforeach; ?>
         </ul>
-        <p>Avant le départ, vous recevez votre carnet de voyage avec le programme et tous les contacts utiles.</p>
+        <p><?= $e($t['process.s3.outro']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 04 ========== -->
     <section>
-        <h2>Étape 04 — Vous laisser profiter</h2>
-        <p>Pendant le séjour, nous assurons le suivi et la coordination des prestations. Un imprévu ? Nous sommes joignables. Vous n'avez plus qu'à vous concentrer sur l'essentiel : profiter de votre escapade. Et à votre retour, nous prenons de vos nouvelles.</p>
+        <h2><?= $e($t['process.s4.title']) ?></h2>
+        <p><?= $e($t['process.s4.text']) ?></p>
     </section>
 
     <!-- ========== COMPARATIF DES FORMULES ========== -->
     <section>
-        <p>Du sur-mesure aux voyages organisés</p>
-        <h2>La formule qui vous correspond.</h2>
-        <p>Voyage entièrement personnalisé ou départ organisé en groupe : nous cherchons avec vous la formule qui correspond à vos envies.</p>
+        <p><?= $e($t['process.cmp.kicker']) ?></p>
+        <h2><?= $e($t['process.cmp.h2']) ?></h2>
+        <p><?= $e($t['process.cmp.intro']) ?></p>
 
         <table>
             <thead>
                 <tr>
                     <td></td>
-                    <th scope="col">Voyage sur mesure</th>
-                    <th scope="col">Voyage organisé en groupe</th>
+                    <th scope="col"><?= $e($t['process.cmp.col_a']) ?></th>
+                    <th scope="col"><?= $e($t['process.cmp.col_b']) ?></th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th scope="row">Pour qui</th>
-                    <td>Solo, couple, famille, amis</td>
-                    <td>Groupes constitués ou départs ouverts à tous</td>
+                    <th scope="row"><?= $e($t['process.cmp.r1.label']) ?></th>
+                    <td><?= $e($t['process.cmp.r1.a']) ?></td>
+                    <td><?= $e($t['process.cmp.r1.b']) ?></td>
                 </tr>
                 <tr>
-                    <th scope="row">Programme</th>
-                    <td>Construit à partir de zéro, selon vos envies</td>
-                    <td>Programme commun, pensé pour le groupe</td>
+                    <th scope="row"><?= $e($t['process.cmp.r2.label']) ?></th>
+                    <td><?= $e($t['process.cmp.r2.a']) ?></td>
+                    <td><?= $e($t['process.cmp.r2.b']) ?></td>
                 </tr>
                 <tr>
-                    <th scope="row">Dates</th>
-                    <td>Celles que vous choisissez</td>
-                    <td>Dates de départ fixées [à préciser]</td>
+                    <th scope="row"><?= $e($t['process.cmp.r3.label']) ?></th>
+                    <td><?= $e($t['process.cmp.r3.a']) ?></td>
+                    <td><?= $e($t['process.cmp.r3.b']) ?></td>
                 </tr>
                 <tr>
-                    <th scope="row">Liberté</th>
-                    <td>Totale : chaque détail est ajustable</td>
-                    <td>Un cadre commun, avec du temps libre</td>
+                    <th scope="row"><?= $e($t['process.cmp.r4.label']) ?></th>
+                    <td><?= $e($t['process.cmp.r4.a']) ?></td>
+                    <td><?= $e($t['process.cmp.r4.b']) ?></td>
                 </tr>
                 <tr>
-                    <th scope="row">Le plus</th>
-                    <td>Un voyage unique, rien que pour vous</td>
-                    <td>Le plaisir de partager l'aventure, en toute simplicité</td>
+                    <th scope="row"><?= $e($t['process.cmp.r5.label']) ?></th>
+                    <td><?= $e($t['process.cmp.r5.a']) ?></td>
+                    <td><?= $e($t['process.cmp.r5.b']) ?></td>
                 </tr>
             </tbody>
         </table>
 
-        <p><a href="#" class="btn">Trouver ma formule</a></p>
+        <p><a href="#" class="btn"><?= $e($t['process.cmp.btn']) ?></a></p>
     </section>
 
     <!-- footer : à ajouter plus tard (layout commun) -->
