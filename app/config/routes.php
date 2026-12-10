@@ -15,7 +15,12 @@ $router->group('', function (Router $router) use ($app) {
 
 	// Rend la vue dans $content, puis l'affiche dans le layout
 	$page = function (string $view, string $locale, array $data = []) use ($app) {
-		$data += ['locale' => $locale, 'lang' => $locale];
+		$t = [];
+		foreach (glob(__DIR__ . "/../lang/$locale/*.php") as $fichier) {
+			$t += require $fichier;
+		}
+
+		$data += ['locale' => $locale, 'lang' => $locale, 't' => $t];
 		$app->render($view, $data, 'content');
 		$app->render('layout/main', $data);
 	};
@@ -30,7 +35,7 @@ $router->group('', function (Router $router) use ($app) {
 		['fr' => '/fr',                  'en' => '/en',               'view' => 'home/index'],
 		['fr' => '/fr/a-propos',         'en' => '/en/about',         'view' => 'about/index'],
 		['fr' => '/fr/services',         'en' => '/en/services',      'view' => 'services/index'],
-		['fr' => '/fr/comment-ca-marche','en' => '/en/how-it-works',  'view' => 'process/index'],
+		['fr' => '/fr/comment-ca-marche', 'en' => '/en/how-it-works',  'view' => 'process/index'],
 		['fr' => '/fr/faq',              'en' => '/en/faq',           'view' => 'faq/index'],
 		['fr' => '/fr/contact',          'en' => '/en/contact',       'view' => 'contact/index'],
 		['fr' => '/fr/voyages',          'en' => '/en/travels',       'controller' => TravelController::class],
@@ -48,5 +53,4 @@ $router->group('', function (Router $router) use ($app) {
 			});
 		}
 	}
-
 }, [SecurityHeadersMiddleware::class]);
