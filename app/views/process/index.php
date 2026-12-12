@@ -8,102 +8,92 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $e($t['process.title']) ?></title>
-
-    <style>
-        /* ===== CSS TEMPORAIRE : supprimer tout ce bloc pour repartir de zéro ===== */
-        body { font-family: sans-serif; max-width: 960px; margin: auto; padding: 0 1rem; line-height: 1.5; }
-        section { padding: 2rem 0; border-bottom: 1px solid #ccc; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ccc; padding: .5rem; text-align: left; vertical-align: top; }
-        .btn { display: inline-block; border: 1px solid #333; padding: .5rem 1rem; margin: .25rem; text-decoration: none; color: inherit; }
-        /* ===== FIN CSS TEMPORAIRE ===== */
-    </style>
 </head>
-<body>
+<body class="bg-[#FDF8EE] text-[#0B3D5C]">
 
     <!-- header / navigation : à ajouter plus tard (layout commun) -->
 
     <!-- ========== EN-TÊTE DE PAGE ========== -->
-    <section>
-        <h1><?= $e($t['process.h1']) ?></h1>
-        <p><?= $e($t['process.intro1']) ?></p>
-        <p><?= $e($t['process.intro2']) ?></p>
+    <section class="bg-[#0B3D5C] text-[#FDF8EE] py-24 px-6 text-center mb-16">
+        <h1 class="font-script text-4xl md:text-5xl text-[#D9B45C] mb-6"><?= $e($t['process.h1']) ?></h1>
+        <p class="text-lg md:text-xl text-[#FDF8EE]/90 max-w-2xl mx-auto mb-4"><?= $e($t['process.intro1']) ?></p>
+        <p class="text-lg md:text-xl text-[#FDF8EE]/90 max-w-2xl mx-auto mb-4"><?= $e($t['process.intro2']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 01 ========== -->
-    <section>
-        <h2><?= $e($t['process.s1.title']) ?></h2>
-        <p><?= $e($t['process.s1.text']) ?></p>
+    <section class="w-[calc(100%-3rem)] max-w-3xl mx-auto mb-6 rounded-2xl bg-white border border-[#0B3D5C]/10 shadow-sm p-8">
+        <h2 class="font-script text-2xl text-[#0B3D5C] mb-3"><?= $e($t['process.s1.title']) ?></h2>
+        <p class="leading-relaxed text-[#0B3D5C]/80"><?= $e($t['process.s1.text']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 02 ========== -->
-    <section>
-        <h2><?= $e($t['process.s2.title']) ?></h2>
-        <p><?= $e($t['process.s2.text']) ?></p>
+    <section class="w-[calc(100%-3rem)] max-w-3xl mx-auto mb-6 rounded-2xl bg-white border border-[#0B3D5C]/10 shadow-sm p-8">
+        <h2 class="font-script text-2xl text-[#0B3D5C] mb-3"><?= $e($t['process.s2.title']) ?></h2>
+        <p class="leading-relaxed text-[#0B3D5C]/80"><?= $e($t['process.s2.text']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 03 ========== -->
-    <section>
-        <h2><?= $e($t['process.s3.title']) ?></h2>
-        <p><?= $e($t['process.s3.intro']) ?></p>
-        <ul>
+    <section class="w-[calc(100%-3rem)] max-w-3xl mx-auto mb-6 rounded-2xl bg-white border border-[#0B3D5C]/10 shadow-sm p-8">
+        <h2 class="font-script text-2xl text-[#0B3D5C] mb-3"><?= $e($t['process.s3.title']) ?></h2>
+        <p class="leading-relaxed text-[#0B3D5C]/80"><?= $e($t['process.s3.intro']) ?></p>
+        <ul class="my-4 space-y-2 list-disc list-inside marker:text-[#D9B45C]">
             <?php foreach ($t['process.s3.list'] as $item): ?>
-                <li><?= $e($item) ?></li>
+                <li class="text-[#0B3D5C]/80"><?= $e($item) ?></li>
             <?php endforeach; ?>
         </ul>
-        <p><?= $e($t['process.s3.outro']) ?></p>
+        <p class="leading-relaxed text-[#0B3D5C]/80"><?= $e($t['process.s3.outro']) ?></p>
     </section>
 
     <!-- ========== ÉTAPE 04 ========== -->
-    <section>
-        <h2><?= $e($t['process.s4.title']) ?></h2>
-        <p><?= $e($t['process.s4.text']) ?></p>
+    <section class="w-[calc(100%-3rem)] max-w-3xl mx-auto mb-6 rounded-2xl bg-white border border-[#0B3D5C]/10 shadow-sm p-8">
+        <h2 class="font-script text-2xl text-[#0B3D5C] mb-3"><?= $e($t['process.s4.title']) ?></h2>
+        <p class="leading-relaxed text-[#0B3D5C]/80"><?= $e($t['process.s4.text']) ?></p>
     </section>
 
     <!-- ========== COMPARATIF DES FORMULES ========== -->
-    <section>
-        <p><?= $e($t['process.cmp.kicker']) ?></p>
-        <h2><?= $e($t['process.cmp.h2']) ?></h2>
-        <p><?= $e($t['process.cmp.intro']) ?></p>
+    <section class="mt-16 bg-white py-20 px-4 md:px-6 text-center">
+        <p class="uppercase tracking-[0.2em] text-sm text-[#0B3D5C]/70 mb-4"><?= $e($t['process.cmp.kicker']) ?></p>
+        <h2 class="font-script text-3xl md:text-4xl mb-6"><?= $e($t['process.cmp.h2']) ?></h2>
+        <p class="max-w-2xl mx-auto mb-10 leading-relaxed text-[#0B3D5C]/80"><?= $e($t['process.cmp.intro']) ?></p>
 
-        <table>
+        <table class="w-full max-w-4xl mx-auto table-fixed border-collapse break-words text-left text-xs sm:text-sm md:text-base">
             <thead>
-                <tr>
+                <tr class="border-b border-[#0B3D5C]/10">
                     <td></td>
-                    <th scope="col"><?= $e($t['process.cmp.col_a']) ?></th>
-                    <th scope="col"><?= $e($t['process.cmp.col_b']) ?></th>
+                    <th class="bg-[#0B3D5C] text-[#FDF8EE] font-medium align-top p-2 md:p-4" scope="col"><?= $e($t['process.cmp.col_a']) ?></th>
+                    <th class="bg-[#0B3D5C] text-[#FDF8EE] font-medium align-top p-2 md:p-4" scope="col"><?= $e($t['process.cmp.col_b']) ?></th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <th scope="row"><?= $e($t['process.cmp.r1.label']) ?></th>
-                    <td><?= $e($t['process.cmp.r1.a']) ?></td>
-                    <td><?= $e($t['process.cmp.r1.b']) ?></td>
+                <tr class="border-b border-[#0B3D5C]/10">
+                    <th class="bg-[#FDF8EE] text-[#0B3D5C] font-medium align-top p-2 md:p-4" scope="row"><?= $e($t['process.cmp.r1.label']) ?></th>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r1.a']) ?></td>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r1.b']) ?></td>
                 </tr>
-                <tr>
-                    <th scope="row"><?= $e($t['process.cmp.r2.label']) ?></th>
-                    <td><?= $e($t['process.cmp.r2.a']) ?></td>
-                    <td><?= $e($t['process.cmp.r2.b']) ?></td>
+                <tr class="border-b border-[#0B3D5C]/10">
+                    <th class="bg-[#FDF8EE] text-[#0B3D5C] font-medium align-top p-2 md:p-4" scope="row"><?= $e($t['process.cmp.r2.label']) ?></th>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r2.a']) ?></td>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r2.b']) ?></td>
                 </tr>
-                <tr>
-                    <th scope="row"><?= $e($t['process.cmp.r3.label']) ?></th>
-                    <td><?= $e($t['process.cmp.r3.a']) ?></td>
-                    <td><?= $e($t['process.cmp.r3.b']) ?></td>
+                <tr class="border-b border-[#0B3D5C]/10">
+                    <th class="bg-[#FDF8EE] text-[#0B3D5C] font-medium align-top p-2 md:p-4" scope="row"><?= $e($t['process.cmp.r3.label']) ?></th>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r3.a']) ?></td>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r3.b']) ?></td>
                 </tr>
-                <tr>
-                    <th scope="row"><?= $e($t['process.cmp.r4.label']) ?></th>
-                    <td><?= $e($t['process.cmp.r4.a']) ?></td>
-                    <td><?= $e($t['process.cmp.r4.b']) ?></td>
+                <tr class="border-b border-[#0B3D5C]/10">
+                    <th class="bg-[#FDF8EE] text-[#0B3D5C] font-medium align-top p-2 md:p-4" scope="row"><?= $e($t['process.cmp.r4.label']) ?></th>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r4.a']) ?></td>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r4.b']) ?></td>
                 </tr>
-                <tr>
-                    <th scope="row"><?= $e($t['process.cmp.r5.label']) ?></th>
-                    <td><?= $e($t['process.cmp.r5.a']) ?></td>
-                    <td><?= $e($t['process.cmp.r5.b']) ?></td>
+                <tr class="border-b border-[#0B3D5C]/10">
+                    <th class="bg-[#FDF8EE] text-[#0B3D5C] font-medium align-top p-2 md:p-4" scope="row"><?= $e($t['process.cmp.r5.label']) ?></th>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r5.a']) ?></td>
+                    <td class="align-top p-2 md:p-4 text-[#0B3D5C]/80"><?= $e($t['process.cmp.r5.b']) ?></td>
                 </tr>
             </tbody>
         </table>
 
-        <p><a href="#" class="btn"><?= $e($t['process.cmp.btn']) ?></a></p>
+        <p class="mt-10"><a href="#" class="inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['process.cmp.btn']) ?></a></p>
     </section>
 
     <!-- footer : à ajouter plus tard (layout commun) -->

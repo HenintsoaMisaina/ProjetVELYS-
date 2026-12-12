@@ -62,6 +62,8 @@ $navItems = $isEn ? [
     ['label' => 'How it works', 'url' => $routesMap['process']['en'],  'key' => 'process'],
     ['label' => 'Why VELYS',    'url' => $routesMap['why-velys']['en'],'key' => 'why-velys'],
     ['label' => 'FAQ',          'url' => $routesMap['faq']['en'],      'key' => 'faq'],
+    ['label' => 'About',    'url' => $routesMap['about']['en'],   'key' => 'about'],
+    ['label' => 'Contact',  'url' => $routesMap['contact']['en'], 'key' => 'contact'],
 ] : [
     ['label' => 'Accueil',          'url' => $routesMap['home']['fr'],     'key' => 'home'],
     ['label' => 'Nos services',     'url' => $routesMap['services']['fr'], 'key' => 'services'],
@@ -69,6 +71,8 @@ $navItems = $isEn ? [
     ['label' => 'Comment ça marche','url' => $routesMap['process']['fr'],  'key' => 'process'],
     ['label' => 'Pourquoi VELYS',   'url' => $routesMap['why-velys']['fr'],'key' => 'why-velys'],
     ['label' => 'FAQ',              'url' => $routesMap['faq']['fr'],      'key' => 'faq'],
+    ['label' => 'À propos', 'url' => $routesMap['about']['fr'],   'key' => 'about'],
+    ['label' => 'Contact',  'url' => $routesMap['contact']['fr'], 'key' => 'contact'],
 ];
 
 $whatsappUrl = 'https://wa.me/00000000000'; // À remplacer par le numéro WhatsApp validé par le client
