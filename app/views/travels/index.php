@@ -72,7 +72,7 @@ $quoteLink = $locale === 'en' ? '/en/contact' : '/fr/contact';
                         <?php endforeach; ?>
                     </ul>
 
-                    <a href="<?= htmlspecialchars($quoteLink) ?>?profil=<?= htmlspecialchars($profile['slug']) ?>"
+                    <a href="<?= htmlspecialchars($quoteLink) ?>?type=<?= htmlspecialchars($profile['slug']) ?>"
                         class="mt-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors">
                         <?= htmlspecialchars($profile['cta']) ?> →
                     </a>

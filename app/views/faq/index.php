@@ -39,7 +39,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
     <details class="w-[calc(100%-3rem)] max-w-3xl mx-auto mb-4 rounded-2xl bg-white text-[#0B3D5C] border border-[#0B3D5C]/10 shadow-sm p-6">
         <summary class="cursor-pointer font-medium text-lg marker:text-[#D9B45C]"><?= $e($t['faq.q6.q']) ?></summary>
-        <p class="mt-3 leading-relaxed text-[#0B3D5C]/80"><?= $e($t['faq.q6.a']) ?> <a href="#" class="font-medium underline text-[#0B3D5C] hover:text-[#D9B45C] transition-colors"><?= $e($t['faq.q6.link']) ?></a></p>
+        <p class="mt-3 leading-relaxed text-[#0B3D5C]/80"><?= $e($t['faq.q6.a']) ?> <a href="<?= $e($url['contact']) ?>?type=groupe" class="font-medium underline text-[#0B3D5C] hover:text-[#D9B45C] transition-colors"><?= $e($t['faq.q6.link']) ?></a></p>
     </details>
 
     <details class="w-[calc(100%-3rem)] max-w-3xl mx-auto mb-4 rounded-2xl bg-white text-[#0B3D5C] border border-[#0B3D5C]/10 shadow-sm p-6">
@@ -65,6 +65,5 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
         <p class="mt-3 leading-relaxed text-[#0B3D5C]/80"><?= $e($t['faq.q10.a']) ?></p>
     </details>
 
-    <!-- footer : à ajouter plus tard (layout commun) -->
 
 </div>

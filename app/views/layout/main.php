@@ -46,6 +46,7 @@ $frUrl = $frUrl ?? $routesMap[$matchedKey]['fr'];
 $enUrl = $enUrl ?? $routesMap[$matchedKey]['en'];
 $activeUrl = $isEn ? $enUrl : $frUrl;
 $canonicalUrl = $canonicalUrl ?? $activeUrl;
+$base = rtrim((string) Flight::get('site.url'), '/');
 
 $pageTitle = $pageTitle ?? ($isEn
     ? 'VELYS Travel · More than a trip, an experience'
@@ -88,10 +89,10 @@ $csrfToken = $csrfToken ?? ($_SESSION['csrf_token'] ?? '');
     <meta name="description" content="<?= $e($metaDesc) ?>">
 
     <!-- SEO & Balises hreflang bilingues -->
-    <link rel="canonical" href="<?= $e($canonicalUrl) ?>">
-    <link rel="alternate" hreflang="fr" href="<?= $e($frUrl) ?>">
-    <link rel="alternate" hreflang="en" href="<?= $e($enUrl) ?>">
-    <link rel="alternate" hreflang="x-default" href="<?= $e($frUrl) ?>">
+<link rel="canonical" href="<?= $e($base . $canonicalUrl) ?>">
+<link rel="alternate" hreflang="fr" href="<?= $e($base . $frUrl) ?>">
+<link rel="alternate" hreflang="en" href="<?= $e($base . $enUrl) ?>">
+<link rel="alternate" hreflang="x-default" href="<?= $e($base . $frUrl) ?>">
 
     <!-- Feuille de style compilée Tailwind CSS -->
     <link rel="stylesheet" href="/assets/css/app.css">

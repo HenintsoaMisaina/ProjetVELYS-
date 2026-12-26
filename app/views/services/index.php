@@ -68,9 +68,8 @@ $items = $t['services.items'];
     <section class="mt-16 bg-[#0B3D5C] text-[#FDF8EE] py-16 px-6 text-center">
         <h2 class="font-script text-3xl text-[#D9B45C] mb-4"><?= $e($t['services.cta.h2']) ?></h2>
         <p class="max-w-2xl mx-auto mb-8 text-[#FDF8EE]/90"><?= $e($t['services.cta.p']) ?></p>
-        <a href="#" class="inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['services.cta.btn']) ?></a>
+        <a href="<?= $e($url['contact']) ?>" class="inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['services.cta.btn']) ?></a>
     </section>
 
-    <!-- footer : à ajouter plus tard (layout commun) -->
 
 </div>

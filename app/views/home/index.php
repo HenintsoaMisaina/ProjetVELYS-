@@ -13,8 +13,8 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     <h1 class="font-script text-4xl md:text-5xl text-[#D9B45C] mb-6 max-w-4xl mx-auto"><?= $e($t['home.hero.h1']) ?></h1>
     <p class="text-lg md:text-xl text-[#FDF8EE]/90 max-w-2xl mx-auto mb-8"><?= $e($t['home.hero.intro']) ?></p>
 
-    <a href="#" class="m-2 inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['home.hero.btn_devis']) ?></a>
-    <a href="#" class="m-2 inline-flex items-center gap-2 rounded-full border border-[#FDF8EE] px-8 py-3 font-medium hover:bg-[#FDF8EE] hover:text-[#0B3D5C] transition-colors"><?= $e($t['home.hero.btn_voyages']) ?></a>
+    <a href="<?= $e($url['contact']) ?>" class="m-2 inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['home.hero.btn_devis']) ?></a>
+    <a href="<?= $e($url['travels']) ?>" class="m-2 inline-flex items-center gap-2 rounded-full border border-[#FDF8EE] px-8 py-3 font-medium hover:bg-[#FDF8EE] hover:text-[#0B3D5C] transition-colors"><?= $e($t['home.hero.btn_voyages']) ?></a>
 
     <!-- Bandeau de confiance -->
     <ul class="max-w-4xl mx-auto mt-12 grid gap-4 sm:grid-cols-3 text-sm text-[#FDF8EE]/90">
@@ -30,7 +30,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     <?php foreach ($t['home.promesse.paragraphs'] as $paragraphe): ?>
         <p class="max-w-2xl mx-auto mb-4 text-[#0B3D5C]/80 leading-relaxed"><?= $e($paragraphe) ?></p>
     <?php endforeach; ?>
-    <a class="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="#"><?= $e($t['home.promesse.link']) ?></a>
+    <a class="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="<?= $e($url['about']) ?>"><?= $e($t['home.promesse.link']) ?></a>
 </section>
 
 <!-- ========== BLOC 2 : CE QUE NOUS FAISONS ========== -->
@@ -42,7 +42,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <li class="bg-[#FDF8EE] rounded-2xl shadow-sm border border-[#0B3D5C]/10 p-6 text-[#0B3D5C]/80 leading-relaxed"><strong class="text-[#0B3D5C]"><?= $e($item['titre']) ?></strong> — <?= $e($item['desc']) ?></li>
         <?php endforeach; ?>
     </ul>
-    <a class="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="#"><?= $e($t['home.services.link']) ?></a>
+    <a class="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="<?= $e($url['services']) ?>"><?= $e($t['home.services.link']) ?></a>
 </section>
 
 <!-- ========== BLOC 3 : DES VOYAGES À VOTRE IMAGE ========== -->
@@ -54,7 +54,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
                 <div class="aspect-[16/9] bg-[#0B3D5C]/5 flex items-center justify-center">[photo]</div>
                 <h3 class="font-script text-2xl px-8 pt-8 mb-3"><?= $e($profil['titre']) ?></h3>
                 <p class="px-8 mb-5 text-[#0B3D5C]/80 leading-relaxed"><?= $e($profil['desc']) ?></p>
-                <a class="mt-auto mx-8 mb-8 inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="#"><?= $e($profil['lien']) ?></a>
+                <a class="mt-auto mx-8 mb-8 inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="<?= $e($url['travels']) ?>"><?= $e($profil['lien']) ?></a>
             </li>
         <?php endforeach; ?>
     </ul>
@@ -69,7 +69,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <li class="bg-[#FDF8EE] rounded-2xl shadow-sm border border-[#0B3D5C]/10 p-6 text-[#0B3D5C]/80 leading-relaxed"><strong class="text-[#0B3D5C]"><?= $e($etape['titre']) ?></strong> — <?= $e($etape['desc']) ?></li>
         <?php endforeach; ?>
     </ol>
-    <a class="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="#"><?= $e($t['home.methode.link']) ?></a>
+    <a class="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D5C] px-6 py-3 text-sm font-medium text-[#0B3D5C] hover:bg-[#0B3D5C] hover:text-[#FDF8EE] transition-colors" href="<?= $e($url['process']) ?>"><?= $e($t['home.methode.link']) ?></a>
 </section>
 
 <!-- ========== BLOC 5 : POURQUOI VELYS ========== -->
@@ -102,6 +102,6 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 <section class="bg-[#0B3D5C] text-[#FDF8EE] py-16 px-6 text-center">
     <h2 class="font-script text-3xl text-[#D9B45C] mb-4"><?= $e($t['home.cta.h2']) ?></h2>
     <p class="max-w-2xl mx-auto mb-8 text-[#FDF8EE]/90"><?= $e($t['home.cta.intro']) ?></p>
-    <a href="#" class="m-2 inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['home.cta.btn_devis']) ?></a>
+    <a href="<?= $e($url['contact']) ?>" class="m-2 inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['home.cta.btn_devis']) ?></a>
     <a href="#" class="m-2 inline-flex items-center gap-2 rounded-full border border-[#FDF8EE] px-8 py-3 font-medium hover:bg-[#FDF8EE] hover:text-[#0B3D5C] transition-colors"><?= $e($t['home.cta.btn_whatsapp']) ?></a>
 </section>

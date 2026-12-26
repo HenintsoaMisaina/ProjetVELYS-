@@ -11,23 +11,59 @@ use flight\net\Router;
 
 $router->group('', function (Router $router) use ($app) {
 
-	$page = function (string $view, string $locale, array $data = []) use ($app) {
+	$pages = [
+		['fr' => '/fr', 'en' => '/en', 'view' => 'home/index'],
+		['fr' => '/fr/a-propos', 'en' => '/en/about', 'view' => 'about/index'],
+		['fr' => '/fr/services', 'en' => '/en/services', 'view' => 'services/index'],
+		['fr' => '/fr/comment-ca-marche', 'en' => '/en/how-it-works', 'view' => 'process/index'],
+		['fr' => '/fr/faq', 'en' => '/en/faq', 'view' => 'faq/index'],
+		['fr' => '/fr/contact', 'en' => '/en/contact', 'view' => 'contact/index'],
+		['fr' => '/fr/voyages', 'en' => '/en/travels', 'view' => 'travels/index'],
+		['fr' => '/fr/pourquoi-velys', 'en' => '/en/why-velys', 'view' => 'why-velys/index'],
+	];
+	$page = function (string $view, string $locale, array $data = []) use ($app, $pages) {
 		$t = [];
 		foreach (glob(__DIR__ . "/../lang/$locale/*.php") as $fichier) {
 			$t += require $fichier;
-		}   // la boucle se ferme ICI
+		}
 
-		$cle = dirname($view);   // 'faq/index' donne 'faq'
+		$cle = dirname($view);
 
 		$data += [
 			'pageTitle' => $t["seo.$cle.title"] ?? null,
 			'metaDesc'  => $t["seo.$cle.description"] ?? null,
 		];
 
+		foreach ($pages as $p) {
+			$data['url'][dirname($p['view'])] = $p[$locale];
+		}
+
 		$data += ['locale' => $locale, 'lang' => $locale, 't' => $t];
 		$app->render($view, $data, 'content');
 		$app->render('layout/main', $data);
 	};
+
+	$router->get('/sitemap.xml', function () use ($app, $pages) {
+		$base = rtrim((string) $app->get('site.url'), '/');
+
+		$xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+		$xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+		foreach ($pages as $p) {
+			foreach (['fr', 'en'] as $locale) {
+				$xml .= '  <url><loc>' . htmlspecialchars($base . $p[$locale]) . "</loc></url>\n";
+			}
+		}
+		$xml .= '</urlset>';
+
+		$app->response()->header('Content-Type', 'application/xml; charset=UTF-8')->write($xml);
+	});
+
+	$router->get('/robots.txt', function () use ($app) {
+		$base = rtrim((string) $app->get('site.url'), '/');
+
+		$app->response()->header('Content-Type', 'text/plain; charset=UTF-8')
+			->write("User-agent: *\nAllow: /\n\nSitemap: $base/sitemap.xml\n");
+	});
 
 	$router->get('/', function () use ($app) {
 		$app->redirect('/fr');
@@ -40,17 +76,6 @@ $router->group('', function (Router $router) use ($app) {
 		$html = $app->view()->fetch('errors/404', ['locale' => $locale, 't' => $t]);
 		$app->response()->clearBody()->status(404)->write($html)->send();
 	});
-
-	$pages = [
-		['fr' => '/fr', 'en' => '/en', 'view' => 'home/index'],
-		['fr' => '/fr/a-propos', 'en' => '/en/about', 'view' => 'about/index'],
-		['fr' => '/fr/services', 'en' => '/en/services', 'view' => 'services/index'],
-		['fr' => '/fr/comment-ca-marche', 'en' => '/en/how-it-works', 'view' => 'process/index'],
-		['fr' => '/fr/faq', 'en' => '/en/faq', 'view' => 'faq/index'],
-		['fr' => '/fr/contact', 'en' => '/en/contact', 'view' => 'contact/index'],
-		['fr' => '/fr/voyages', 'en' => '/en/travels', 'view' => 'travels/index'],
-		['fr' => '/fr/pourquoi-velys', 'en' => '/en/why-velys', 'view' => 'why-velys/index'],
-	];
 
 	foreach ($pages as $p) {
 		foreach (['fr', 'en'] as $locale) {

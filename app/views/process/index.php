@@ -86,7 +86,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             </tbody>
         </table>
 
-        <p class="mt-10"><a href="#" class="inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['process.cmp.btn']) ?></a></p>
+        <p class="mt-10"><a href="<?= $e($url['travels']) ?>" class="inline-flex items-center gap-2 rounded-full bg-[#D9B45C] text-[#0B3D5C] px-8 py-3 font-medium hover:bg-[#D9B45C]/90 transition-colors"><?= $e($t['process.cmp.btn']) ?></a></p>
     </section>
 
     <!-- footer : à ajouter plus tard (layout commun) -->

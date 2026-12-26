@@ -7,3 +7,4 @@ app/config/config.php
 composer.lock
 .vagrant/
 .runway-creds.json
+app/log/
