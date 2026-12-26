@@ -9,10 +9,6 @@ use flight\net\Router;
  * @var Engine $app
  */
 
-$router->get('/boom', function () {
-	throw new \Exception('test 500'); // temporaire
-});
-
 $router->group('', function (Router $router) use ($app) {
 
 	$page = function (string $view, string $locale, array $data = []) use ($app) {
