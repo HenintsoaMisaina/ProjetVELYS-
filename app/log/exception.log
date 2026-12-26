@@ -1,0 +1,3 @@
+[2026-12-26 07-23-00] Exception: test 500 in /home/misaina/projets-vue/ProjetVELYS /app/config/routes.php:13  @  http://localhost:8000/boom  @@  exception--2026-12-26--07-23--e07d9c451b.html
+[2026-12-26 07-23-18] Exception: test 500 in /home/misaina/projets-vue/ProjetVELYS /app/config/routes.php:13  @  http://localhost:8000/boom  @@  exception--2026-12-26--07-23--e07d9c451b.html
+[2026-12-26 07-23-33] Exception: test 500 in /home/misaina/projets-vue/ProjetVELYS /app/config/routes.php:13  @  http://localhost:8000/boom  @@  exception--2026-12-26--07-23--e07d9c451b.html

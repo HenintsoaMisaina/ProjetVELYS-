@@ -2,14 +2,7 @@
 // Variables reçues : $t (traductions), $lang ('fr' ou 'en')
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 ?>
-<!DOCTYPE html>
-<html lang="<?= $e($lang) ?>">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $e($t['faq.title']) ?></title>
-</head>
-<body class="bg-[#FDF8EE] text-[#0B3D5C] pb-20">
+<div class="bg-[#FDF8EE] text-[#0B3D5C] pb-20">
 
     <!-- header / navigation : à ajouter plus tard (layout commun) -->
 
@@ -74,5 +67,4 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
     <!-- footer : à ajouter plus tard (layout commun) -->
 
-</body>
-</html>
+</div>

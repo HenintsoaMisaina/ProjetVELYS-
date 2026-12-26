@@ -4,7 +4,7 @@ $locale = $locale ?? 'fr';
 
 ?>
 
-<main class="bg-[#fbf8f1] text-[#12303f]">
+<div class="bg-[#fbf8f1] text-[#12303f]">
 
     <!-- HERO -->
     <section class="relative flex min-h-[75vh] items-center overflow-hidden bg-[#06415f]">
@@ -182,4 +182,4 @@ $locale = $locale ?? 'fr';
 
     </section>
 
-</main>
+</div>

@@ -9,13 +9,24 @@ use flight\net\Router;
  * @var Engine $app
  */
 
+$router->get('/boom', function () {
+	throw new \Exception('test 500'); // temporaire
+});
+
 $router->group('', function (Router $router) use ($app) {
 
 	$page = function (string $view, string $locale, array $data = []) use ($app) {
 		$t = [];
 		foreach (glob(__DIR__ . "/../lang/$locale/*.php") as $fichier) {
 			$t += require $fichier;
-		}
+		}   // la boucle se ferme ICI
+
+		$cle = dirname($view);   // 'faq/index' donne 'faq'
+
+		$data += [
+			'pageTitle' => $t["seo.$cle.title"] ?? null,
+			'metaDesc'  => $t["seo.$cle.description"] ?? null,
+		];
 
 		$data += ['locale' => $locale, 'lang' => $locale, 't' => $t];
 		$app->render($view, $data, 'content');
@@ -24,6 +35,14 @@ $router->group('', function (Router $router) use ($app) {
 
 	$router->get('/', function () use ($app) {
 		$app->redirect('/fr');
+	});
+
+	$app->map('notFound', function () use ($app) {
+		$locale = preg_match('#^/en(/|$)#', $app->request()->url) ? 'en' : 'fr';
+		$t = require __DIR__ . "/../lang/$locale/errors.php";
+
+		$html = $app->view()->fetch('errors/404', ['locale' => $locale, 't' => $t]);
+		$app->response()->clearBody()->status(404)->write($html)->send();
 	});
 
 	$pages = [
@@ -113,4 +132,3 @@ $router->group('', function (Router $router) use ($app) {
 		$handleContactPost('en');
 	});
 }, [SecurityHeadersMiddleware::class]);
-
