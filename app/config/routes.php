@@ -27,14 +27,14 @@ $router->group('', function (Router $router) use ($app) {
 	});
 
 	$pages = [
-		['fr' => '/fr',                   'en' => '/en',              'view' => 'home/index'],
-		['fr' => '/fr/a-propos',          'en' => '/en/about',        'view' => 'about/index'],
-		['fr' => '/fr/services',          'en' => '/en/services',     'view' => 'services/index'],
+		['fr' => '/fr', 'en' => '/en', 'view' => 'home/index'],
+		['fr' => '/fr/a-propos', 'en' => '/en/about', 'view' => 'about/index'],
+		['fr' => '/fr/services', 'en' => '/en/services', 'view' => 'services/index'],
 		['fr' => '/fr/comment-ca-marche', 'en' => '/en/how-it-works', 'view' => 'process/index'],
-		['fr' => '/fr/faq',               'en' => '/en/faq',          'view' => 'faq/index'],
-		['fr' => '/fr/contact',           'en' => '/en/contact',      'view' => 'contact/index'],
-		['fr' => '/fr/voyages',           'en' => '/en/travels',      'view' => 'travels/index'],
-		['fr' => '/fr/pourquoi-velys',    'en' => '/en/why-velys',    'view' => 'why-velys/index'],
+		['fr' => '/fr/faq', 'en' => '/en/faq', 'view' => 'faq/index'],
+		['fr' => '/fr/contact', 'en' => '/en/contact', 'view' => 'contact/index'],
+		['fr' => '/fr/voyages', 'en' => '/en/travels', 'view' => 'travels/index'],
+		['fr' => '/fr/pourquoi-velys', 'en' => '/en/why-velys', 'view' => 'why-velys/index'],
 	];
 
 	foreach ($pages as $p) {
@@ -44,4 +44,73 @@ $router->group('', function (Router $router) use ($app) {
 			});
 		}
 	}
+
+	$handleContactPost = function (string $locale) use ($app, $page) {
+		$req = $app->request();
+		$data = $req->data->getData();
+		$errors = [];
+
+		// 1. Anti-spam honeypot
+		if (!empty($data['website'] ?? '')) {
+			$page('contact/index', $locale, ['submitted' => true]);
+			return;
+		}
+
+		// 2. Vérification CSRF (adaptez selon la clé stockée en session)
+		if (session_status() === PHP_SESSION_ACTIVE) {
+			$sessionToken = $_SESSION['csrf_token'] ?? '';
+			$submittedToken = (string) ($data['csrf_token'] ?? '');
+			if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
+				$errors[] = $locale === 'en' ? 'Invalid security token.' : 'Jeton de sécurité invalide.';
+			}
+		}
+
+		// 3. Validation minimale des champs obligatoires de la vue
+		$nom = trim((string) ($data['nom_complet'] ?? ''));
+		$email = trim((string) ($data['email'] ?? ''));
+		$telephone = trim((string) ($data['telephone'] ?? ''));
+		$typeVoyage = trim((string) ($data['type_voyage'] ?? ''));
+		$nbAdultes = (int) ($data['nb_adultes'] ?? 0);
+		$nbEnfants = (int) ($data['nb_enfants'] ?? 0);
+
+		if ($nom === '') {
+			$errors[] = $locale === 'en' ? 'Full name is required.' : 'Le nom complet est obligatoire.';
+		}
+		if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+			$errors[] = $locale === 'en' ? 'Valid email is required.' : 'Une adresse e-mail valide est obligatoire.';
+		}
+		if ($telephone === '') {
+			$errors[] = $locale === 'en' ? 'Phone / WhatsApp is required.' : 'Le téléphone / WhatsApp est obligatoire.';
+		}
+		if ($typeVoyage === '') {
+			$errors[] = $locale === 'en' ? 'Trip type is required.' : 'Le type de voyage est obligatoire.';
+		}
+		if ($nbAdultes < 1) {
+			$errors[] = $locale === 'en' ? 'At least one adult is required.' : 'Au moins un adulte est requis.';
+		}
+		if ($nbEnfants < 0) {
+			$errors[] = $locale === 'en' ? 'Invalid children count.' : 'Nombre d’enfants invalide.';
+		}
+
+		if (!empty($errors)) {
+			$page('contact/index', $locale, [
+				'old' => $data,
+				'errors' => $errors,
+				'submitted' => false,
+			]);
+			return;
+		}
+
+		// 4. TODO : enregistrer en base / envoyer l'e-mail via votre service ou ContactController
+		$page('contact/index', $locale, ['submitted' => true]);
+	};
+
+	$router->post('/fr/contact', function () use ($handleContactPost) {
+		$handleContactPost('fr');
+	});
+
+	$router->post('/en/contact', function () use ($handleContactPost) {
+		$handleContactPost('en');
+	});
 }, [SecurityHeadersMiddleware::class]);
+

@@ -75,7 +75,7 @@ $navItems = $isEn ? [
     ['label' => 'Contact',  'url' => $routesMap['contact']['fr'], 'key' => 'contact'],
 ];
 
-$whatsappUrl = 'https://wa.me/00000000000'; // À remplacer par le numéro WhatsApp validé par le client
+$whatsappUrl = 'https://wa.me/261325637184'; // À remplacer par le numéro WhatsApp validé par le client
 $newsletterAction = $isEn ? '/en/newsletter' : '/fr/newsletter';
 $csrfToken = $csrfToken ?? ($_SESSION['csrf_token'] ?? '');
 ?>
