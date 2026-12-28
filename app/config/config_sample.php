@@ -84,4 +84,13 @@ return [
 	// ],
 
 	// Add more configuration sections below as needed
+	'mail' => [
+		'host'              => 'smtp.gmail.com',
+		'port'              => 587,
+		'user'              => '',
+		'password'          => '',
+		'from_name'         => 'VELYS Travel',
+		'agence'            => '',
+		'send_confirmation' => true,
+	],
 ];
