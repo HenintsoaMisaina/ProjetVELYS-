@@ -9,7 +9,7 @@ use flight\net\Router;
  * @var Engine $app
  */
 
-$router->group('', function (Router $router) use ($app) {
+$router->group('', function (Router $router) use ($app, $config) {
 
 	$pages = [
 		['fr' => '/fr', 'en' => '/en', 'view' => 'home/index'],
@@ -85,7 +85,7 @@ $router->group('', function (Router $router) use ($app) {
 		}
 	}
 
-	$handleContactPost = function (string $locale) use ($app, $page) {
+	$handleContactPost = function (string $locale) use ($app, $page, $config) {
 		$req = $app->request();
 		$data = $req->data->getData();
 		$errors = [];
@@ -140,7 +140,24 @@ $router->group('', function (Router $router) use ($app) {
 			return;
 		}
 
-		// 4. TODO : enregistrer en base / envoyer l'e-mail via votre service ou ContactController
+		// 4. Envoi des e-mails dans la langue de la demande
+		$t = [];
+		foreach (glob(__DIR__ . "/../lang/$locale/*.php") as $fichier) {
+			$t += require $fichier;
+		}
+
+		$mailer = new \app\services\MailService($config['mail'], $app->view());
+
+		if (!$mailer->envoyerDevis($data, $t)) {
+			$page('contact/index', $locale, [
+				'old'    => $data,
+				'errors' => [$locale === 'en'
+					? 'Your request could not be sent. Please try again or contact us on WhatsApp.'
+					: 'Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp.'],
+			]);
+			return;
+		}
+
 		$page('contact/index', $locale, ['submitted' => true]);
 	};
 
