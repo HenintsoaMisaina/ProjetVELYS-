@@ -9,3 +9,4 @@ composer.lock
 .runway-creds.json
 app/log/
 deployementSEO.md
+deploiement-mail.md
