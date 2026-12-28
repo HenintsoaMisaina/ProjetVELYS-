@@ -1,14 +1,15 @@
 <?php
-
 $locale = $locale ?? 'fr';
-
 ?>
 
 <div class="bg-[#fbf8f1] text-[#12303f]">
 
     <!-- HERO -->
-    <section class="relative flex min-h-[75vh] items-center overflow-hidden bg-[#06415f]">
-
+    <section class="relative overflow-hidden flex min-h-[75vh] items-center overflow-hidden bg-[#06415f]">
+        <svg class="absolute inset-x-0 bottom-0 w-full h-10 text-[#FDF8EE]" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20 V40 H0 Z"
+                fill="currentColor" fill-opacity="0.08" />
+        </svg>
         <div class="absolute inset-0">
             <img src="/assets/images/about/hero.jpg" alt="<?= htmlspecialchars($t['about.hero_alt']) ?>"
                 class="h-full w-full object-cover opacity-60">

@@ -323,7 +323,7 @@ $csrfToken = $csrfToken ?? ($_SESSION['csrf_token'] ?? '');
     </a>
 
     <!-- Script minimal pour le menu mobile -->
-    <script>
+    <script nonce="<?= Flight::get('csp_nonce') ?>">
         (function () {
             const toggleBtn = document.getElementById('mobile-menu-toggle');
             const mobileMenu = document.getElementById('mobile-menu');
