@@ -1,0 +1,26 @@
+insert into budget_tranches (
+   libelle,
+   min_ar,
+   max_ar,
+   ordre
+) values
+   ( 'Moins de 1 000 000 Ar',
+     0,
+     1000000,
+     1 ),
+   ( '1 000 000 – 3 000 000 Ar',
+     1000000,
+     3000000,
+     2 ),
+   ( '3 000 000 – 6 000 000 Ar',
+     3000000,
+     6000000,
+     3 ),
+   ( 'Plus de 6 000 000 Ar',
+     6000000,
+     null,
+     4 ),
+   ( 'Je ne sais pas encore',
+     null,
+     null,
+     5 );

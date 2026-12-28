@@ -31,7 +31,7 @@ $router->group('', function (Router $router) use ($app) {
 
 		$data += [
 			'pageTitle' => $t["seo.$cle.title"] ?? null,
-			'metaDesc'  => $t["seo.$cle.description"] ?? null,
+			'metaDesc' => $t["seo.$cle.description"] ?? null,
 		];
 
 		foreach ($pages as $p) {

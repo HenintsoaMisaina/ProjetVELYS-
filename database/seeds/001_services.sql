@@ -1,0 +1,26 @@
+insert into services (
+   code,
+   libelle,
+   ordre
+) values
+   ( 'sur_mesure',
+     'Voyages sur mesure',
+     1 ),
+   ( 'groupe',
+     'Voyages et escapades en groupe',
+     2 ),
+   ( 'hebergement',
+     'Hébergements et hôtels',
+     3 ),
+   ( 'transferts',
+     'Transferts et déplacements',
+     4 ),
+   ( 'excursions',
+     'Excursions et activités',
+     5 ),
+   ( 'restaurants',
+     'Restaurants et expériences culinaires',
+     6 ),
+   ( 'circuits',
+     'Programmes et circuits personnalisés',
+     7 );
