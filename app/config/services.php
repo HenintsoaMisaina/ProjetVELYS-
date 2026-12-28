@@ -101,3 +101,10 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
 // $app->register('redis', Redis::class, [ $config['redis']['host'], $config['redis']['port'] ]);
 
 // Add more service registrations below as needed
+if (php_sapi_name() !== 'cli' && session_status() !== PHP_SESSION_ACTIVE) {
+	session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
+
+	if (empty($_SESSION['csrf_token'])) {
+		$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+	}
+}

@@ -97,12 +97,11 @@ $router->group('', function (Router $router) use ($app) {
 		}
 
 		// 2. Vérification CSRF (adaptez selon la clé stockée en session)
-		if (session_status() === PHP_SESSION_ACTIVE) {
-			$sessionToken = $_SESSION['csrf_token'] ?? '';
-			$submittedToken = (string) ($data['csrf_token'] ?? '');
-			if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
-				$errors[] = $locale === 'en' ? 'Invalid security token.' : 'Jeton de sécurité invalide.';
-			}
+		$sessionToken = $_SESSION['csrf_token'] ?? '';
+		$submittedToken = (string) ($data['csrf_token'] ?? '');
+
+		if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
+			$errors[] = $locale === 'en' ? 'Invalid security token.' : 'Jeton de sécurité invalide.';
 		}
 
 		// 3. Validation minimale des champs obligatoires de la vue

@@ -8,3 +8,4 @@ composer.lock
 .vagrant/
 .runway-creds.json
 app/log/
+deployementSEO.md
