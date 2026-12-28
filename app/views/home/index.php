@@ -1,12 +1,15 @@
 <?php
-// Variables reçues : $t (traductions), $lang ('fr' ou 'en')
 $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 ?>
 
 <!-- header / navigation : à ajouter plus tard (layout commun) -->
 
 <!-- ========== HERO ========== -->
-<section class="bg-[#0B3D5C] text-[#FDF8EE] py-24 px-6 text-center">
+<section class="relative overflow-hidden bg-[#0B3D5C] text-[#FDF8EE] py-24 px-6 text-center">
+    <svg class="absolute inset-x-0 bottom-0 w-full h-10 text-[#FDF8EE]" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20 V40 H0 Z"
+              fill="currentColor" fill-opacity="0.08" />
+    </svg>
     <div class="max-w-6xl mx-auto mb-12 aspect-[21/9] rounded-2xl bg-[#FDF8EE]/10 flex items-center justify-center" role="img" aria-label="<?= $e($t['home.hero.photo_alt']) ?>">[photo]</div>
 
     <p class="uppercase tracking-[0.2em] text-sm text-[#D9B45C] mb-4"><?= $e($t['home.hero.kicker']) ?></p>
@@ -22,6 +25,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <li class="rounded-full border border-[#D9B45C]/40 px-4 py-3">[picto] <?= $e($item) ?></li>
         <?php endforeach; ?>
     </ul>
+
 </section>
 
 <!-- ========== BLOC 1 : NOTRE PROMESSE ========== -->

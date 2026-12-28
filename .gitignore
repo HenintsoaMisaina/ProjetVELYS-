@@ -10,3 +10,4 @@ composer.lock
 app/log/
 .neon
 .env.local
+deployementSEO.md

@@ -7,7 +7,11 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
     <!-- header / navigation : à ajouter plus tard (layout commun) -->
 
     <!-- ========== EN-TÊTE DE PAGE ========== -->
-    <section class="bg-[#0B3D5C] text-[#FDF8EE] py-24 px-6 text-center mb-16">
+    <section class="relative overflow-hidden bg-[#0B3D5C] text-[#FDF8EE] py-24 px-6 text-center mb-16">
+        <svg class="absolute inset-x-0 bottom-0 w-full h-10 text-[#FDF8EE]" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20 V40 H0 Z"
+                fill="currentColor" fill-opacity="0.08" />
+        </svg>
         <h1 class="font-script text-4xl md:text-5xl text-[#D9B45C] mb-6"><?= $e($t['process.h1']) ?></h1>
         <p class="text-lg md:text-xl text-[#FDF8EE]/90 max-w-2xl mx-auto mb-4"><?= $e($t['process.intro1']) ?></p>
         <p class="text-lg md:text-xl text-[#FDF8EE]/90 max-w-2xl mx-auto mb-4"><?= $e($t['process.intro2']) ?></p>

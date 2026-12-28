@@ -8,7 +8,13 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 
     <!-- NOTE AGENCE : les réponses entre crochets [ ] sont à confirmer par l'agence avant publication -->
 
-    <h1 class="bg-[#0B3D5C] text-[#D9B45C] font-script text-4xl md:text-5xl text-center py-24 px-6 mb-16"><?= $e($t['faq.h1']) ?></h1>
+    <div class="relative bg-[#0B3D5C] text-[#D9B45C]">
+        <svg class="absolute inset-x-0 bottom-0 w-full h-10 text-[#FDF8EE]" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20 V40 H0 Z"
+                fill="currentColor" fill-opacity="0.08" />
+        </svg>
+        <h1 class="font-script text-4xl md:text-5xl text-center py-24 px-6 mb-16"><?= $e($t['faq.h1']) ?></h1>
+    </div>
 
     <!-- Astuce : ajouter l'attribut "open" sur un <details> pour l'afficher déplié -->
 
