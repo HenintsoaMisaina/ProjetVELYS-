@@ -10,5 +10,5 @@ composer.lock
 app/log/
 .neon
 .env.local
-deploymentSEO.md
+deploiement-seo.md
 deploiement-mail.md
