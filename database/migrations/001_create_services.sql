@@ -31,14 +31,10 @@ CREATE TABLE services (
 -- Fonction de génération automatique des références
 CREATE OR REPLACE FUNCTION generer_reference()
 RETURNS TRIGGER AS $$
+DECLARE
+    numero TEXT := nextval(TG_ARGV[1]::regclass)::TEXT;
 BEGIN
-    NEW.reference := TG_ARGV[0] ||
-                     LPAD(
-                         nextval(TG_ARGV[1]::regclass)::TEXT,
-                         3,
-                         '0'
-                     );
-
+    NEW.reference := TG_ARGV[0] || LPAD(numero, GREATEST(3, length(numero)), '0');
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
