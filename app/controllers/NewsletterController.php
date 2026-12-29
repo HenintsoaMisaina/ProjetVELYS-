@@ -11,6 +11,13 @@ class NewsletterController
     {
     }
 
+    public function lister(): void
+    {
+        $this->app->render('admin/abonnes/index', [
+            'abonnes' => (new NewsletterAbonne($this->app->db()))->tous(),
+        ]);
+    }
+
     public function inscrire(string $langue): void
     {
         $data = $this->app->request()->data;
@@ -45,4 +52,6 @@ class NewsletterController
 
         $this->app->redirect($page . '#newsletter');
     }
+
+
 }

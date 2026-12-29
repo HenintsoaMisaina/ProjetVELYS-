@@ -9,7 +9,16 @@ class NewsletterAbonne
     public function __construct(private PdoWrapper $db)
     {
     }
+    public function tous(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT reference, email, langue, actif, inscrit_le
+             FROM newsletter_abonnes ORDER BY inscrit_le DESC, id DESC'
+        );
+        $stmt->execute();
 
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
     public function inscrire(string $email, string $langue): void
     {
         // La référence NEW... est générée par le trigger.

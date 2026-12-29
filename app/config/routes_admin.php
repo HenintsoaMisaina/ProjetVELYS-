@@ -11,10 +11,14 @@ $router->group('/admin', function (Router $router) use ($app) {
     $authController = new AuthController($app);
     $temoignages = new TemoignageController($app);
 
+    $router->get('/abonnes', function () use ($app) {
+        (new \app\controllers\NewsletterController($app))->lister();
+    });
+
     $router->get('/login', [$authController, 'afficherConnexion']);
     $router->post('/login', [$authController, 'connecter']);
 
-	$router->group('', function (Router $router) use ($app, $authController, $temoignages) {
+    $router->group('', function (Router $router) use ($app, $authController, $temoignages) {
 
         $router->get('/', function () use ($app) {
             $app->redirect('/admin/tableau-de-bord');
