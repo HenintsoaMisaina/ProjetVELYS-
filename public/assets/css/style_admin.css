@@ -1,0 +1,509 @@
+:root {
+    color-scheme: light;
+    --bleu: #005f82;
+    --azur: #0092c8;
+    --or: #d9b45c;
+    --encre: #0b3d5c;
+    --fond: #fdf8ee;
+    --carte: #fff;
+    --trait: #0b3d5c26
+}
+
+@media (prefers-color-scheme:dark) {
+    :root {
+        color-scheme: dark;
+        --fond: #071c28;
+        --carte: #0d2a3a;
+        --encre: #e8f2f6;
+        --trait: #e8f2f626
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0
+}
+
+[hidden] {
+    display: none !important
+}
+
+body {
+    font: 400 15px/1.6 Montserrat, system-ui, sans-serif;
+    background: var(--fond);
+    color: var(--encre)
+}
+
+h1 {
+    font: 400 2.4rem/1.3 Satisfy, Montserrat, sans-serif;
+}
+
+.script {
+    font: 400 1.6rem/1.3 Satisfy, Montserrat, sans-serif;
+    color: var(--or)
+}
+
+a {
+    color: inherit
+}
+
+:focus-visible {
+    outline: 3px solid var(--or);
+    outline-offset: 2px
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    font: inherit;
+    color: inherit;
+    background: var(--carte);
+    border: 1px solid var(--trait);
+    border-radius: 10px
+}
+
+label {
+    display: block;
+    margin-bottom: 18px;
+    font-weight: 500
+}
+
+.btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 99px;
+    padding: 11px 26px;
+    background: var(--or);
+    color: #0b3d5c;
+    font: 600 .95rem Montserrat, sans-serif;
+    text-decoration: none;
+    cursor: pointer
+}
+
+.btn:hover {
+    filter: brightness(1.07)
+}
+
+.login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr
+}
+
+.login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: radial-gradient(circle, #009fd6, #005f82 75%)
+}
+
+.login-brand img {
+    width: 220px;
+    height: auto;
+    border-radius: 48px
+}
+
+.login-brand .script {
+    color: #fff;
+    font-size: 2.2rem
+}
+
+.login-form {
+    align-self: center;
+    justify-self: center;
+    width: min(360px, 100%);
+    padding: 32px
+}
+
+.login-form h1 {
+    margin-bottom: 28px
+}
+
+.login-form .btn {
+    width: 100%
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh
+}
+
+aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px 16px;
+    color: #fff;
+    background: linear-gradient(#0079a6, #004a68)
+}
+
+aside img {
+    align-self: center;
+    border-radius: 18px;
+    border: 1px solid #fff3
+}
+
+nav {
+    display: grid;
+    gap: 4px
+}
+
+aside a {
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none
+}
+
+aside a:hover {
+    background: #ffffff1a
+}
+
+nav a[aria-current] {
+    background: #fff;
+    color: #005f82;
+    font-weight: 600
+}
+
+.logout {
+    margin-top: auto;
+    border: 1px dashed #fff8;
+    text-align: center
+}
+
+main {
+    padding: 40px clamp(20px, 4vw, 56px);
+    width: 100%;
+    max-width: 1100px
+}
+
+.hero {
+    padding: 36px;
+    border-radius: 24px 24px 24px 80px;
+    color: #fff;
+    background: linear-gradient(120deg, #005f82, #0092c8)
+}
+
+.route {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+    text-align: center
+}
+
+.route::before {
+    content: "";
+    position: absolute;
+    top: 48px;
+    left: 16%;
+    right: 16%;
+    border-top: 3px dashed var(--azur)
+}
+
+.route a {
+    position: relative;
+    text-decoration: none
+}
+
+.route b {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--carte);
+    border: 3px solid var(--or);
+    font: 600 2rem Montserrat, sans-serif
+}
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px
+}
+
+.bar input {
+    width: min(300px, 100%);
+    margin: 0
+}
+
+.cards {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))
+}
+
+.card,
+.panel {
+    background: var(--carte);
+    border: 1px solid var(--trait);
+    border-radius: 18px;
+    padding: 24px
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.card header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: start
+}
+
+.card h2 {
+    font: 700 1.05rem Montserrat, sans-serif
+}
+
+.badge {
+    padding: 2px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--trait);
+    font-size: .8rem;
+    white-space: nowrap
+}
+
+.badge.on {
+    background: var(--azur);
+    border-color: var(--azur);
+    color: #fff
+}
+
+.warn {
+    font-size: .85rem;
+    border-left: 3px solid var(--or);
+    padding-left: 10px
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center
+}
+
+.card .actions {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--trait)
+}
+
+.link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer
+}
+
+summary {
+    cursor: pointer
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px
+}
+
+.check input {
+    display: inline;
+    width: auto;
+    margin-right: 8px
+}
+
+.table {
+    overflow-x: auto
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid var(--trait)
+}
+
+#toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: #0b3d5c;
+    color: #fff;
+    border-left: 4px solid var(--or)
+}
+
+#toast:empty {
+    display: none
+}
+
+@media (max-width:760px) {
+
+    .login,
+    .app {
+        grid-template-columns: 1fr;
+        align-content: start
+    }
+
+    .login-brand {
+        padding: 32px
+    }
+
+    .login-brand img {
+        width: 130px;
+        border-radius: 28px
+    }
+
+    aside {
+        position: static;
+        height: auto;
+        gap: 14px
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center
+    }
+
+    .logout {
+        margin: 0
+    }
+
+    .two,
+    .route {
+        grid-template-columns: 1fr
+    }
+
+    .route::before {
+        display: none
+    }
+}
+
+/* Vues PHP */
+.error {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border-left: 4px solid #c2412d;
+    background: var(--carte)
+}
+
+.info {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border-left: 4px solid var(--or);
+    background: var(--carte)
+}
+
+aside form {
+    margin-top: auto
+}
+
+aside .logout {
+    width: 100%;
+    background: none;
+    color: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    font: inherit;
+    cursor: pointer
+}
+
+.route.liens {
+    grid-template-columns: repeat(2, 1fr)
+}
+
+.route.liens::before {
+    left: 25%;
+    right: 25%
+}
+
+.card p {
+    overflow-wrap: anywhere
+}
+
+@media (max-width:760px) {
+    aside form {
+        margin: 0
+    }
+
+    .route.liens {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Logo détouré, plus grand, sans bordure */
+aside img {
+    width: 180px;
+    height: auto;
+    border: 0;
+    border-radius: 0
+}
+
+.login-brand img {
+    width: 320px;
+    max-width: 80%;
+    height: auto;
+    border-radius: 0
+}
+
+@media (max-width:760px) {
+    aside img {
+        width: 130px
+    }
+
+    .login-brand img {
+        width: 200px
+    }
+}
+
+aside img {
+    width: 180px;
+    height: auto;
+    border: 0;
+    border-radius: 0
+}
+
+.bar h1::after,
+.login-form h1::after {
+    content: "";
+    display: block;
+    width: 70%;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--or);
+    transform: rotate(-1deg)
+}
+
+th {
+    font-weight: 700;
+    color: var(--azur)
+}
