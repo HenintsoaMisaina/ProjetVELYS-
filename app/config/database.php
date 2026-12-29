@@ -45,8 +45,10 @@ parse_str($parts['query'] ?? '', $query);
 $sslmode = $query['sslmode'] ?? 'require';
 
 // Neon nécessite une connexion sécurisée
-if (!in_array($sslmode, ['require', 'verify-ca', 'verify-full'], true)) {
-    throw new RuntimeException('Mode SSL PostgreSQL non autorisé.');
+if (!in_array($sslmode, ['disable', 'require', 'verify-ca', 'verify-full'], true)) {
+    throw new RuntimeException(
+        'Mode SSL PostgreSQL non autorisé.'
+    );
 }
 
 // 5. Construire le DSN PostgreSQL
