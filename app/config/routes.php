@@ -150,10 +150,12 @@ $router->group('', function (Router $router) use ($app, $config) {
 
 		if (!$mailer->envoyerDevis($data, $t)) {
 			$page('contact/index', $locale, [
-				'old'    => $data,
-				'errors' => [$locale === 'en'
+				'old' => $data,
+				'errors' => [
+					$locale === 'en'
 					? 'Your request could not be sent. Please try again or contact us on WhatsApp.'
-					: 'Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp.'],
+					: 'Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp.'
+				],
 			]);
 			return;
 		}
@@ -167,5 +169,14 @@ $router->group('', function (Router $router) use ($app, $config) {
 
 	$router->post('/en/contact', function () use ($handleContactPost) {
 		$handleContactPost('en');
+	});
+
+	$newsletter = new \app\controllers\NewsletterController($app);
+
+	$router->post('/fr/newsletter', function () use ($newsletter) {
+		$newsletter->inscrire('fr');
+	});
+	$router->post('/en/newsletter', function () use ($newsletter) {
+		$newsletter->inscrire('en');
 	});
 }, [SecurityHeadersMiddleware::class]);
