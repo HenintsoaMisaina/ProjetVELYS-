@@ -11,10 +11,6 @@ $router->group('/admin', function (Router $router) use ($app) {
     $authController = new AuthController($app);
     $temoignages = new TemoignageController($app);
 
-    $router->get('/abonnes', function () use ($app) {
-        (new \app\controllers\NewsletterController($app))->lister();
-    });
-
     $router->get('/login', [$authController, 'afficherConnexion']);
     $router->post('/login', [$authController, 'connecter']);
 
@@ -35,6 +31,11 @@ $router->group('/admin', function (Router $router) use ($app) {
         $router->get('/tableau-de-bord', function () use ($app) {
             $app->render('admin/dashboard/index');
         });
+
+        $router->get('/abonnes', function () use ($app) {
+            (new \app\controllers\NewsletterController($app))->lister();
+        });
+
         $router->post('/logout', [$authController, 'deconnecter']);
 
     }, [AuthMiddleware::class]);
