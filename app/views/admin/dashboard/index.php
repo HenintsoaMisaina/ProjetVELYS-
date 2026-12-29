@@ -9,6 +9,7 @@
 </head>
 <body class="min-h-screen bg-[#FDF8EE] p-6">
     <h1 class="text-2xl font-bold text-[#0B3D5C]">Tableau de bord</h1>
+    <a href="/admin/temoignages" class="block mt-4 underline">Gérer les témoignages</a>
     <form action="/admin/logout" method="POST" class="mt-4">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '') ?>">
         <button type="submit" class="rounded-full bg-[#D9B45C] text-[#0B3D5C] px-6 py-2 font-medium cursor-pointer">
