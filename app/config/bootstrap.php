@@ -40,6 +40,7 @@ $router = $app->router();
 
 // 8. Charger les routes
 require __DIR__ . $ds . 'routes.php';
+require __DIR__ . $ds . 'routes_admin.php';
 
 // 9. Démarrer l'application
 $app->start();

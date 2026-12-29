@@ -12,3 +12,4 @@ app/log/
 .env.local
 deploiement-seo.md
 deploiement-mail.md
+deploiement-securite.md

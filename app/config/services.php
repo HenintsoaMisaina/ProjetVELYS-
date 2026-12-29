@@ -108,7 +108,11 @@ $app->register('db', $pdoClass, [
 
 // Add more service registrations below as needed
 if (php_sapi_name() !== 'cli' && session_status() !== PHP_SESSION_ACTIVE) {
-	session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
+	session_start([
+		'cookie_httponly' => true,
+		'cookie_samesite' => 'Lax',
+		'cookie_secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+	]);
 
 	if (empty($_SESSION['csrf_token'])) {
 		$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
