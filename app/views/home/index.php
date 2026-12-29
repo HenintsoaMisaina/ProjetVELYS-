@@ -87,20 +87,22 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 </section>
 
 <!-- ========== BLOC 6 : TÉMOIGNAGES ========== -->
+<?php if (!empty($temoignages)): ?>
 <section class="bg-white text-[#0B3D5C] py-20 px-6 text-center">
     <h2 class="font-script text-3xl md:text-4xl mb-8"><?= $e($t['home.temoignages.h2']) ?></h2>
     <ul class="max-w-6xl mx-auto grid gap-6 md:grid-cols-3">
-        <li>
-            <blockquote class="h-full bg-[#FDF8EE] rounded-2xl shadow-sm border border-[#0B3D5C]/10 p-8 italic text-[#0B3D5C]/80">[Témoignage 1]</blockquote>
-        </li>
-        <li>
-            <blockquote class="h-full bg-[#FDF8EE] rounded-2xl shadow-sm border border-[#0B3D5C]/10 p-8 italic text-[#0B3D5C]/80">[Témoignage 2]</blockquote>
-        </li>
-        <li>
-            <blockquote class="h-full bg-[#FDF8EE] rounded-2xl shadow-sm border border-[#0B3D5C]/10 p-8 italic text-[#0B3D5C]/80">[Témoignage 3]</blockquote>
-        </li>
+        <?php foreach ($temoignages as $avis): ?>
+            <?php $texte = ($locale === 'en' && !empty($avis['texte_en'])) ? $avis['texte_en'] : $avis['texte']; ?>
+            <li>
+                <blockquote class="h-full bg-[#FDF8EE] rounded-2xl shadow-sm border border-[#0B3D5C]/10 p-8 italic text-[#0B3D5C]/80">
+                    <p><?= $e($texte) ?></p>
+                    <footer class="mt-4 not-italic font-medium">— <?= $e($avis['prenom']) ?></footer>
+                </blockquote>
+            </li>
+        <?php endforeach; ?>
     </ul>
 </section>
+<?php endif; ?>
 
 <!-- ========== BLOC 7 : APPEL FINAL ========== -->
 <section class="bg-[#0B3D5C] text-[#FDF8EE] py-16 px-6 text-center">

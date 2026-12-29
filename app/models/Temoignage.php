@@ -6,13 +6,24 @@ use flight\database\PdoWrapper;
 
 class Temoignage
 {
-    public function __construct(private PdoWrapper $db)
-    {
-    }
+    public function __construct(private PdoWrapper $db) {}
 
     public function tous(): array
     {
         $stmt = $this->db->prepare('SELECT * FROM temoignages ORDER BY cree_le DESC, id DESC');
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function publies(): array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT prenom, texte, texte_en FROM temoignages
+         WHERE visible = TRUE
+         ORDER BY cree_le DESC, id DESC
+         LIMIT 3'
+        );
         $stmt->execute();
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);

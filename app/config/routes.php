@@ -39,6 +39,9 @@ $router->group('', function (Router $router) use ($app, $config) {
 		}
 
 		$data += ['locale' => $locale, 'lang' => $locale, 't' => $t];
+		if ($view === 'home/index') {
+			$data['temoignages'] = (new \app\controllers\HomeController($app))->temoignagesPublies();
+		}
 		$app->render($view, $data, 'content');
 		$app->render('layout/main', $data);
 	};
@@ -153,8 +156,8 @@ $router->group('', function (Router $router) use ($app, $config) {
 				'old' => $data,
 				'errors' => [
 					$locale === 'en'
-					? 'Your request could not be sent. Please try again or contact us on WhatsApp.'
-					: 'Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp.'
+						? 'Your request could not be sent. Please try again or contact us on WhatsApp.'
+						: 'Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous sur WhatsApp.'
 				],
 			]);
 			return;
