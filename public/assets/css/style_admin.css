@@ -1,322 +1,449 @@
 :root {
-    color-scheme: light;
-    --bleu: #005f82;
-    --azur: #0092c8;
-    --or: #d9b45c;
-    --encre: #0b3d5c;
-    --fond: #fdf8ee;
-    --carte: #fff;
-    --trait: #0b3d5c26
-}
-
-@media (prefers-color-scheme:dark) {
-    :root {
-        color-scheme: dark;
-        --fond: #071c28;
-        --carte: #0d2a3a;
-        --encre: #e8f2f6;
-        --trait: #e8f2f626
-    }
+    --navy: #0f3a5f;
+    --deep: #016a95;
+    --blue: #0086b3;
+    --gold: #d4ae4f;
+    --cream: #fdf7e9;
+    --ink: #33424d;
+    --line: #0f3a5f22
 }
 
 * {
     box-sizing: border-box;
-    margin: 0
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font: 400 15px/1.65 Montserrat, sans-serif;
+    background: var(--cream);
+    color: var(--ink)
+}
+
+img {
+    max-width: 100%;
+    display: block
 }
 
 [hidden] {
     display: none !important
 }
 
-body {
-    font: 400 15px/1.6 Montserrat, system-ui, sans-serif;
-    background: var(--fond);
-    color: var(--encre)
+h1,
+h2 {
+    font-family: Marcellus, serif;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.2
 }
 
 h1 {
-    font: 400 2.4rem/1.3 Satisfy, Montserrat, sans-serif;
-}
-
-.script {
-    font: 400 1.6rem/1.3 Satisfy, Montserrat, sans-serif;
-    color: var(--or)
+    font-size: clamp(1.9rem, 3vw, 2.7rem)
 }
 
 a {
-    color: inherit
+    color: var(--deep)
 }
 
 :focus-visible {
-    outline: 3px solid var(--or);
-    outline-offset: 2px
+    outline: 3px solid var(--gold);
+    outline-offset: 3px
 }
 
-input,
+.script {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    line-height: 1.2
+}
+
+input:not([type=checkbox]),
 textarea {
-    display: block;
     width: 100%;
-    margin-top: 6px;
-    padding: 11px 14px;
     font: inherit;
-    color: inherit;
-    background: var(--carte);
-    border: 1px solid var(--trait);
-    border-radius: 10px
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    transition: border-color .2s, box-shadow .2s
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px #0086b322;
+    outline: 0
 }
 
 label {
-    display: block;
-    margin-bottom: 18px;
-    font-weight: 500
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: .88rem
 }
 
 .btn {
     display: inline-block;
     border: 0;
-    border-radius: 99px;
-    padding: 11px 26px;
-    background: var(--or);
-    color: #0b3d5c;
-    font: 600 .95rem Montserrat, sans-serif;
+    cursor: pointer;
+    font: 700 .92rem Montserrat, sans-serif;
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 40px;
     text-decoration: none;
-    cursor: pointer
+    box-shadow: 0 8px 20px #0f3a5f33;
+    transition: background .3s, color .3s
 }
 
 .btn:hover {
-    filter: brightness(1.07)
+    background: var(--gold);
+    color: var(--navy)
 }
 
+.error,
+.warn {
+    background: #fdecea;
+    color: #97271c;
+    border-radius: 12px;
+    padding: 10px 16px
+}
+
+.info {
+    margin-bottom: 18px;
+    color: var(--deep);
+    font-weight: 600
+}
+
+/* Connexion */
 .login {
-    min-height: 100vh;
     display: grid;
-    grid-template-columns: 1.1fr 1fr
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+    min-height: 100vh;
+    padding: 16px
 }
 
 .login-brand {
+    position: relative;
+    overflow: hidden;
+    border-radius: 240px 28px 28px 28px;
+    padding: 48px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    background: radial-gradient(circle, #009fd6, #005f82 75%)
+    justify-content: space-between;
+    color: #fff;
+    background: linear-gradient(#012f4500 35%, #012f45f2), url(../images/bo-baobab.jpg) center/cover var(--navy)
 }
 
-.login-brand img {
-    width: 220px;
+.login-brand::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid #d4ae4f99;
+    border-radius: 228px 18px 18px 18px;
+    pointer-events: none
+}
+
+.login-brand>img {
+    width: 170px;
     height: auto;
-    border-radius: 48px
+    margin: 0 auto
 }
 
 .login-brand .script {
-    color: #fff;
-    font-size: 2.2rem
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    color: #fff
+}
+
+.login-brand p+p {
+    max-width: 34ch
+}
+
+.trail {
+    width: 100%;
+    height: 60px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.5;
+    stroke-dasharray: 12 10;
+    animation: march 2s linear infinite
+}
+
+@keyframes march {
+    to {
+        stroke-dashoffset: -22
+    }
 }
 
 .login-form {
     align-self: center;
     justify-self: center;
-    width: min(360px, 100%);
-    padding: 32px
-}
-
-.login-form h1 {
-    margin-bottom: 28px
+    width: min(400px, 100%);
+    display: grid;
+    gap: 18px;
+    padding: 24px 8px
 }
 
 .login-form .btn {
     width: 100%
 }
 
+.voir {
+    justify-self: end;
+    margin-top: -10px;
+    background: 0;
+    border: 0;
+    color: var(--deep);
+    font: 600 .82rem Montserrat, sans-serif;
+    cursor: pointer
+}
+
+.retour {
+    justify-self: center;
+    font-size: .85rem
+}
+
+/* Structure */
 .app {
     display: grid;
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 250px 1fr;
     min-height: 100vh
 }
 
 aside {
     position: sticky;
-    top: 0;
-    height: 100vh;
+    top: 12px;
+    height: calc(100vh - 24px);
+    margin: 12px 0 12px 12px;
+    border-radius: 125px 125px 28px 28px;
+    background: linear-gradient(var(--navy), var(--deep));
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    padding: 24px 16px;
-    color: #fff;
-    background: linear-gradient(#0079a6, #004a68)
+    align-items: center;
+    padding: 44px 16px 22px;
+    overflow-y: auto
 }
 
-aside img {
-    align-self: center;
-    border-radius: 18px;
-    border: 1px solid #fff3
+aside>img {
+    width: 130px;
+    height: auto;
+    margin-bottom: 28px
 }
 
-nav {
+aside nav {
     display: grid;
-    gap: 4px
+    gap: 6px;
+    width: 100%
 }
 
-aside a {
-    padding: 10px 14px;
-    border-radius: 10px;
-    text-decoration: none
+aside nav a {
+    color: #ffffffd9;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: 500
 }
 
-aside a:hover {
-    background: #ffffff1a
+aside nav a:hover {
+    background: #ffffff1f
 }
 
-nav a[aria-current] {
-    background: #fff;
-    color: #005f82;
-    font-weight: 600
+aside nav a[aria-current] {
+    background: var(--cream);
+    color: var(--navy);
+    font-weight: 700
+}
+
+aside form {
+    margin-top: auto;
+    width: 100%
 }
 
 .logout {
-    margin-top: auto;
-    border: 1px dashed #fff8;
-    text-align: center
-}
-
-main {
-    padding: 40px clamp(20px, 4vw, 56px);
     width: 100%;
-    max-width: 1100px
-}
-
-.hero {
-    padding: 36px;
-    border-radius: 24px 24px 24px 80px;
+    background: 0;
+    border: 1px solid #ffffff66;
     color: #fff;
-    background: linear-gradient(120deg, #005f82, #0092c8)
+    border-radius: 30px;
+    padding: 10px;
+    cursor: pointer;
+    font: inherit
 }
 
-.route {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 56px;
-    text-align: center
+.logout:hover {
+    background: var(--gold);
+    color: var(--navy)
 }
 
-.route::before {
-    content: "";
-    position: absolute;
-    top: 48px;
-    left: 16%;
-    right: 16%;
-    border-top: 3px dashed var(--azur)
-}
-
-.route a {
-    position: relative;
-    text-decoration: none
-}
-
-.route b {
-    display: grid;
-    place-items: center;
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 14px;
-    border-radius: 50%;
-    background: var(--carte);
-    border: 3px solid var(--or);
-    font: 600 2rem Montserrat, sans-serif
+main:not(.login) {
+    padding: 32px clamp(16px, 4vw, 56px) 60px;
+    min-width: 0
 }
 
 .bar {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px
+    align-items: center;
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 2px dashed #d4ae4f88
 }
 
 .bar input {
-    width: min(300px, 100%);
-    margin: 0
+    width: min(320px, 100%)
 }
 
+/* Tableau de bord */
+.hero {
+    position: relative;
+    border-radius: 28px;
+    min-height: 330px;
+    padding: 44px;
+    color: #fff;
+    background: linear-gradient(90deg, #012f45e6, #012f4533), url(../images/bo-baobab.jpg) center 62%/cover
+}
+
+.hero h1 {
+    color: #fff;
+    max-width: 16ch
+}
+
+.hero .script {
+    font-size: 2rem;
+    margin-top: 8px
+}
+
+.hero>img {
+    position: absolute;
+    right: 24px;
+    bottom: -34px;
+    width: min(230px, 35%)
+}
+
+.liens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 54px
+}
+
+.liens a {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    align-items: center;
+    background: #fff;
+    border-radius: 22px;
+    text-decoration: none;
+    color: var(--navy);
+    box-shadow: 0 12px 30px #0f3a5f14;
+    transition: translate .25s
+}
+
+.liens a:hover {
+    translate: 0 -4px
+}
+
+.liens b {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    font-size: 2.2rem;
+    color: var(--gold);
+    background: var(--navy);
+    border-radius: 22px 0 0 22px;
+    border-right: 3px dashed var(--cream)
+}
+
+.liens span {
+    padding: 28px 24px;
+    font: 1.3rem/1.3 Marcellus, serif
+}
+
+/* Témoignages */
 .cards {
     display: grid;
-    gap: 18px;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))
-}
-
-.card,
-.panel {
-    background: var(--carte);
-    border: 1px solid var(--trait);
-    border-radius: 18px;
-    padding: 24px
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px
 }
 
 .card {
     display: flex;
     flex-direction: column;
-    gap: 12px
+    gap: 14px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 90px 20px 20px 20px;
+    border-top: 5px solid var(--gold);
+    box-shadow: 0 12px 30px #0f3a5f14
 }
 
 .card header {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    align-items: start
+    align-items: center;
+    gap: 10px;
+    padding-left: 44px
 }
 
 .card h2 {
-    font: 700 1.05rem Montserrat, sans-serif
+    font-family: Montserrat, serif;
+    font-size: 1.6rem;
+    overflow-wrap: anywhere
 }
 
 .badge {
-    padding: 2px 12px;
-    border-radius: 99px;
-    border: 1px solid var(--trait);
-    font-size: .8rem;
-    white-space: nowrap
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 700;
+    background: #e8e6e0;
+    color: #5b6166
 }
 
 .badge.on {
-    background: var(--azur);
-    border-color: var(--azur);
-    color: #fff
-}
-
-.warn {
-    font-size: .85rem;
-    border-left: 3px solid var(--or);
-    padding-left: 10px
+    background: #dcf1e4;
+    color: #17663a
 }
 
 .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 18px;
-    align-items: center
+    align-items: center;
+    margin-top: auto
 }
 
-.card .actions {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px dashed var(--trait)
-}
-
-.link {
-    background: none;
-    border: 0;
-    padding: 0;
-    font: inherit;
-    color: inherit;
-    text-decoration: underline;
-    cursor: pointer
-}
-
+.link,
 summary {
+    background: 0;
+    border: 0;
+    font: 600 .9rem Montserrat, sans-serif;
+    color: var(--deep);
     cursor: pointer
+}
+
+summary,
+details .link {
+    color: #97271c
+}
+
+/* Formulaire et tableau */
+.panel {
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 12px 30px #0f3a5f14
+}
+
+form.panel {
+    display: grid;
+    gap: 20px;
+    max-width: 780px
 }
 
 .two {
@@ -325,185 +452,275 @@ summary {
     gap: 18px
 }
 
+.check {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
 .check input {
-    display: inline;
-    width: auto;
-    margin-right: 8px
+    width: 20px;
+    height: 20px;
+    accent-color: var(--navy)
 }
 
 .table {
-    overflow-x: auto
+    overflow-x: auto;
+    padding: 10px
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
     white-space: nowrap
 }
 
 th,
 td {
-    padding: 13px;
-    border-bottom: 1px solid var(--trait)
+    text-align: left;
+    padding: 14px 16px
 }
 
-#toast {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    padding: 12px 22px;
-    border-radius: 12px;
-    background: #0b3d5c;
+th {
+    background: var(--navy);
     color: #fff;
-    border-left: 4px solid var(--or)
+    font-weight: 600
 }
 
-#toast:empty {
-    display: none
+th:first-child {
+    border-radius: 14px 0 0 14px
 }
 
-@media (max-width:760px) {
+th:last-child {
+    border-radius: 0 14px 14px 0
+}
 
-    .login,
-    .app {
+td {
+    border-bottom: 1px dashed var(--line)
+}
+
+tbody tr:hover {
+    background: #d4ae4f1a
+}
+
+#vide {
+    padding: 20px
+}
+
+@media(max-width:860px) {
+
+    .app,
+    .login {
         grid-template-columns: 1fr;
-        align-content: start
+        grid-template-rows: auto 1fr
     }
 
     .login-brand {
+        border-radius: 100px 24px 24px;
+        min-height: 340px;
         padding: 32px
     }
 
-    .login-brand img {
-        width: 130px;
-        border-radius: 28px
+    .login-brand::after {
+        border-radius: 90px 16px 16px
     }
 
     aside {
         position: static;
         height: auto;
-        gap: 14px
+        margin: 10px;
+        border-radius: 28px;
+        padding: 16px
     }
 
-    nav {
+    aside>img {
+        width: 90px;
+        margin-bottom: 12px
+    }
+
+    aside nav {
         display: flex;
         flex-wrap: wrap;
         justify-content: center
     }
 
-    .logout {
-        margin: 0
-    }
-
-    .two,
-    .route {
-        grid-template-columns: 1fr
-    }
-
-    .route::before {
-        display: none
-    }
-}
-
-/* Vues PHP */
-.error {
-    margin-bottom: 18px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border-left: 4px solid #c2412d;
-    background: var(--carte)
-}
-
-.info {
-    margin-bottom: 18px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border-left: 4px solid var(--or);
-    background: var(--carte)
-}
-
-aside form {
-    margin-top: auto
-}
-
-aside .logout {
-    width: 100%;
-    background: none;
-    color: #fff;
-    padding: 10px;
-    border-radius: 10px;
-    font: inherit;
-    cursor: pointer
-}
-
-.route.liens {
-    grid-template-columns: repeat(2, 1fr)
-}
-
-.route.liens::before {
-    left: 25%;
-    right: 25%
-}
-
-.card p {
-    overflow-wrap: anywhere
-}
-
-@media (max-width:760px) {
     aside form {
-        margin: 0
+        margin-top: 12px
     }
 
-    .route.liens {
+    .two {
         grid-template-columns: 1fr
     }
-}
 
-/* Logo détouré, plus grand, sans bordure */
-aside img {
-    width: 180px;
-    height: auto;
-    border: 0;
-    border-radius: 0
-}
-
-.login-brand img {
-    width: 320px;
-    max-width: 80%;
-    height: auto;
-    border-radius: 0
-}
-
-@media (max-width:760px) {
-    aside img {
-        width: 130px
-    }
-
-    .login-brand img {
-        width: 200px
+    .hero {
+        padding: 28px 24px 130px
     }
 }
 
-aside img {
-    width: 180px;
-    height: auto;
-    border: 0;
-    border-radius: 0
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
 }
 
-.bar h1::after,
-.login-form h1::after {
-    content: "";
-    display: block;
-    width: 70%;
-    height: 3px;
-    border-radius: 99px;
-    background: var(--or);
-    transform: rotate(-1deg)
+/* === Animations & micro-interactions === */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-th {
-    font-weight: 700;
-    color: var(--azur)
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scaleY(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+/* Apparition douce des éléments principaux */
+.hero,
+.panel,
+.login-form,
+.login-brand {
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card {
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.24s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px #0f3a5f22;
+}
+
+/* Boutons : petit effet tactile au clic */
+.btn,
+.logout {
+    transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px #0f3a5f40;
+}
+
+.btn:active,
+.logout:active {
+    transform: scale(0.97);
+}
+
+/* Navigation latérale */
+aside nav a {
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+aside nav a:hover {
+    transform: translateX(4px);
+}
+
+/* Bouton "Afficher le mot de passe" */
+.voir {
+    transition: color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+}
+
+.voir:hover {
+    color: var(--navy);
+}
+
+.voir:active {
+    transform: scale(0.96);
+}
+
+/* Liens d'action dans les cartes */
+.actions a,
+.actions .link {
+    position: relative;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.actions a:hover,
+.actions .link:hover {
+    color: var(--navy);
+    transform: translateY(-1px);
+}
+
+/* Déroulement animé du bouton "Supprimer" */
+.actions details summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.actions details summary::-webkit-details-marker {
+    display: none;
+}
+
+.actions details summary::before {
+    content: '▸';
+    display: inline-block;
+    font-size: 0.8em;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.actions details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.actions details[open] form {
+    transform-origin: top left;
+    animation: slideDown 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    margin-top: 6px;
+}
+
+.actions details .link {
+    background: #fdecea;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.actions details .link:hover {
+    background: #97271c;
+    color: #fff;
+}
+
+/* Transition douce sur le badge */
+.badge {
+    transition: transform 0.2s ease;
+}
+
+.card:hover .badge {
+    transform: scale(1.05);
 }
